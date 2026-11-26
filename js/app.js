@@ -323,6 +323,12 @@ window.addEventListener("hashchange", () => {
   titulo.focus({ preventScroll: true });
   window.scrollTo({ top: 0, behavior: "auto" });
 });
+document.querySelector(".skip-link").onclick = evento => {
+  evento.preventDefault();
+  const titulo = location.hash === "#relatorios" ? $("heading-reports") : $("heading-employees");
+  titulo.focus({ preventScroll: true });
+  titulo.scrollIntoView({ block: "start" });
+};
 $("new-mobile").onclick = () => {
   $("nome").focus({ preventScroll: true });
   $("form-panel").scrollIntoView({ block: "start", behavior: "smooth" });
@@ -331,6 +337,7 @@ $("new-mobile").onclick = () => {
 funcionarios = carregar();
 renderizar();
 navegar();
+
 
 
 
