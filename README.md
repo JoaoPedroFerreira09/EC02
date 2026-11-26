@@ -106,5 +106,6 @@ A visibilidade deverá ser escolhida de acordo com a forma de entrega solicitada
 
 ## Materiais
 
-Enunciado: EC02 - Funcionarios.pdf. [Vídeos de referência do professor](https://drive.google.com/drive/folders/17brHjXNskNJ0RyQLxT4RXxFzUO0j9XRg?usp=sharing): Bootstrap (layout e menu; grid de cards e formulário), classes JavaScript e formulários HTML/JavaScript. A estrutura do projeto segue os conceitos identificados nesses materiais e os requisitos detalhados no PDF.
+Enunciado: EC02 - Funcionarios.pdf. [Vídeos de referência do professor](https://drive.google.com/drive/folders/17brHjXNskNJ0RyQLxT4RXxFzUO0j9XRg?usp=sharing): Bootstrap (layout e menu; grid de cards e formulário), classes JavaScript e formulários HTML/JavaScript. Foram conferidos trechos da aula 03 (classes, construtores, instâncias, acesso e alteração de atributos). Os outros quatro vídeos foram identificados pelos títulos, mas a reprodução não estava disponível e os arquivos excediam o limite de acesso do conector. A estrutura do sistema segue os requisitos detalhados nas três páginas do PDF.
+
 
