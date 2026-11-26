@@ -1,0 +1,9 @@
+{
+  "name": "ec02-gestao-funcionarios",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Estudo de caso EC02 - Sistema de Gest?o de Funcion?rios",
+  "scripts": {
+    "test": "node --test tests/*.test.cjs"
+  }
+}

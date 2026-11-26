@@ -1,0 +1,153 @@
+﻿<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123b39">
+  <title>Gestão de funcionários | EC02</title>
+  <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script defer src="js/funcionario.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+  <a class="visually-hidden-focusable skip-link" href="#conteudo">Ir para o conteúdo</a>
+  <header class="topbar">
+    <div class="container-fluid app-width topbar-inner">
+      <a class="brand" href="#funcionarios" aria-label="Nexo Pessoas, início">
+        <span class="brand-mark"><i class="bi bi-people-fill" aria-hidden="true"></i></span>
+        <span>Nexo <strong>Pessoas</strong></span>
+      </a>
+      <nav class="main-nav" aria-label="Navegação principal">
+        <a href="#funcionarios" class="nav-item-link active" data-page="funcionarios" aria-current="page"><i class="bi bi-person-lines-fill" aria-hidden="true"></i> Funcionários</a>
+        <a href="#relatorios" class="nav-item-link" data-page="relatorios"><i class="bi bi-bar-chart-line" aria-hidden="true"></i> Relatórios</a>
+      </nav>
+      <span class="course-label">EC02 <span>·</span> Gestão de pessoas</span>
+    </div>
+  </header>
+
+  <main class="container-fluid app-width" id="conteudo">
+    <div id="feedback" class="alert d-none align-items-center justify-content-between gap-3" role="status" aria-live="polite">
+      <span id="feedback-text"></span><button type="button" class="btn-close" id="dismiss-feedback" aria-label="Fechar mensagem"></button>
+    </div>
+    <section id="page-funcionarios" aria-labelledby="heading-employees">
+      <div class="page-heading">
+        <div><h1 id="heading-employees" tabindex="-1">Funcionários</h1><p>Organize sua equipe e acompanhe os dados de cada pessoa.</p></div>
+        <div class="heading-actions"><button class="btn btn-primary d-lg-none" id="new-mobile"><i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Novo funcionário</button><button class="btn btn-outline-primary" id="go-reports"><i class="bi bi-bar-chart-line me-2" aria-hidden="true"></i>Ver relatórios</button></div>
+      </div>
+      <div class="summary-strip" aria-label="Resumo da equipe">
+        <div class="summary-item"><span class="summary-label"><i class="bi bi-people" aria-hidden="true"></i> Funcionários</span><strong id="stat-total">0</strong><small>Pessoas cadastradas</small></div>
+        <div class="summary-item"><span class="summary-label"><i class="bi bi-wallet2" aria-hidden="true"></i> Folha salarial</span><strong id="stat-payroll">R$ 0,00</strong><small>Total de salários cadastrados</small></div>
+        <div class="summary-item"><span class="summary-label"><i class="bi bi-briefcase" aria-hidden="true"></i> Cargos distintos</span><strong id="stat-roles">0</strong><small>Funções na equipe</small></div>
+      </div>
+
+      <div class="row g-4 align-items-start workspace">
+        <section class="col-xl-8 col-lg-7" aria-labelledby="directory-heading">
+          <div class="panel directory">
+            <div class="panel-heading">
+              <div><h2 id="directory-heading">Equipe cadastrada</h2><p>Consulte, edite ou exclua os registros.</p></div>
+              <span class="count-label" id="record-counter">0 registros</span>
+            </div>
+            <div class="table-tools">
+              <div class="search-wrap"><i class="bi bi-search" aria-hidden="true"></i><input type="search" id="search" class="form-control" placeholder="Buscar por nome ou cargo" aria-label="Buscar por nome ou cargo"></div>
+              <button type="button" id="demo" class="btn btn-outline-secondary btn-sm text-nowrap"><i class="bi bi-database-add me-1" aria-hidden="true"></i> Dados de exemplo</button>
+            </div>
+            <div class="table-responsive">
+              <table role="table" class="table align-middle mb-0" aria-describedby="record-counter">
+                <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Nome</th><th role="columnheader" scope="col">Idade</th><th role="columnheader" scope="col">Cargo</th><th role="columnheader" scope="col" class="text-end">Salário</th><th role="columnheader" scope="col" class="text-end">Ações</th></tr></thead>
+                <tbody role="rowgroup" id="employee-list"></tbody>
+              </table>
+            </div>
+            <div class="empty-state" id="employee-empty">
+              <span class="empty-icon"><i class="bi bi-person-plus" aria-hidden="true"></i></span>
+              <h3 id="empty-title">Uma equipe começa por aqui</h3>
+              <p id="empty-description">Cadastre o primeiro funcionário usando o formulário ou explore o sistema com dados de exemplo.</p>
+              <button class="btn btn-primary btn-sm" id="empty-action"><i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Cadastrar funcionário</button>
+            </div>
+            <div class="table-footer"><span id="table-summary">Nenhum funcionário cadastrado.</span><span><i class="bi bi-device-ssd me-1" aria-hidden="true"></i> Dados neste navegador</span></div>
+          </div>
+        </section>
+        <aside class="col-xl-4 col-lg-5" aria-labelledby="form-heading">
+          <div class="panel form-panel" id="form-panel">
+            <div class="panel-heading form-heading">
+              <span class="form-heading-icon"><i class="bi bi-person-plus" aria-hidden="true"></i></span>
+              <div><h2 id="form-heading">Novo funcionário</h2><p id="form-description">Preencha os dados para incluir na equipe.</p></div>
+            </div>
+            <form id="employee-form" novalidate>
+              <div class="mb-3">
+                <label for="nome" class="form-label">Nome completo <span class="required">*</span></label>
+                <input type="text" class="form-control" id="nome" name="nome" aria-describedby="erro-nome" required maxlength="120" autocomplete="off" placeholder="Ex.: Mariana Costa">
+                <div id="erro-nome" class="invalid-feedback">Informe um nome válido (até 120 caracteres).</div>
+              </div>
+              <div class="mb-3">
+                <label for="idade" class="form-label">Idade <span class="required">*</span></label>
+                <input type="number" class="form-control" id="idade" name="idade" aria-describedby="erro-idade" min="1" max="120" step="1" required placeholder="Ex.: 28">
+                <div id="erro-idade" class="invalid-feedback">Informe uma idade inteira entre 1 e 120.</div>
+              </div>
+              <div class="mb-3">
+                <label for="cargo" class="form-label">Cargo <span class="required">*</span></label>
+                <input type="text" class="form-control" id="cargo" name="cargo" aria-describedby="erro-cargo" required maxlength="100" autocomplete="off" placeholder="Ex.: Desenvolvedor">
+                <div id="erro-cargo" class="invalid-feedback">Informe o cargo (até 100 caracteres).</div>
+              </div>
+              <div class="mb-4">
+                <label for="salario" class="form-label">Salário mensal <span class="required">*</span></label>
+                <div class="input-group has-validation">
+                  <span class="input-group-text">R$</span>
+                  <input type="number" class="form-control" id="salario" name="salario" aria-describedby="erro-salario" min="0" max="999999999.99" step="0.01" required placeholder="0,00">
+                  <div id="erro-salario" class="invalid-feedback">Informe um salário válido com até dois decimais.</div>
+                </div>
+              </div>
+              <button type="submit" id="register" class="btn btn-primary w-100 main-button"><i class="bi bi-plus-lg me-2" aria-hidden="true"></i><span id="submit-label">Cadastrar</span></button>
+              <button type="button" id="cancel-edit" class="btn btn-outline-secondary w-100 mt-2 d-none">Cancelar edição</button>
+              <p class="field-note mb-0"><span class="required">*</span> Campos obrigatórios</p>
+            </form>
+          </div>
+          <div class="local-note"><i class="bi bi-info-circle" aria-hidden="true"></i><span>As informações ficam salvas localmente neste navegador e não são enviadas a um servidor.</span></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="page-relatorios" aria-labelledby="heading-reports" hidden>
+      <div class="page-heading">
+        <div><h1 id="heading-reports" tabindex="-1">Relatórios</h1><p>Indicadores calculados automaticamente a partir da equipe cadastrada.</p></div>
+        <button class="btn btn-outline-primary" id="go-employees"><i class="bi bi-arrow-left me-2" aria-hidden="true"></i>Voltar à equipe</button>
+      </div>
+      <div class="report-feature panel">
+        <div><span class="report-label"><i class="bi bi-wallet2 me-2" aria-hidden="true"></i>Média salarial</span><strong id="report-average" class="avg-value">—</strong><p id="average-caption" class="mb-0">Cadastre funcionários para calcular a média.</p></div>
+        <div class="report-context"><span>Folha salarial total</span><strong id="report-payroll">R$ 0,00</strong><span>Funcionários considerados</span><strong id="report-count">0</strong></div>
+      </div>
+      <section class="panel report-high" aria-labelledby="high-heading">
+        <div class="panel-heading"><div><h2 id="high-heading">Salários acima de R$ 5.000</h2><p>Funcionários com salário estritamente maior que R$ 5.000,00.</p></div><span class="count-label" id="high-count">0 pessoas</span></div>
+        <div class="table-responsive"><table role="table" class="table align-middle mb-0"><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Nome</th><th role="columnheader" scope="col">Idade</th><th role="columnheader" scope="col">Cargo</th><th role="columnheader" scope="col" class="text-end">Salário</th></tr></thead><tbody role="rowgroup" id="high-list"></tbody></table></div>
+        <p id="high-empty" class="report-empty">Nenhum funcionário atende ao critério.</p>
+      </section>
+      <div class="row g-4">
+        <section class="col-md-6" aria-labelledby="roles-heading"><div class="panel report-list">
+          <div class="panel-heading"><div><h2 id="roles-heading">Cargos únicos</h2><p>Funções sem repetição na equipe.</p></div><span id="roles-count" class="count-label">0 cargos</span></div>
+          <ul class="list-group list-group-flush" id="roles-list"></ul><p id="roles-empty" class="report-empty">Nenhum cargo cadastrado.</p>
+        </div></section>
+        <section class="col-md-6" aria-labelledby="names-heading"><div class="panel report-list">
+          <div class="panel-heading"><div><h2 id="names-heading">Nomes em maiúsculo</h2><p>Lista completa de nomes padronizados.</p></div><span id="names-count" class="count-label">0 nomes</span></div>
+          <ul class="list-group list-group-flush" id="names-list"></ul><p id="names-empty" class="report-empty">Nenhum nome cadastrado.</p>
+        </div></section>
+      </div>
+    </section>
+    <footer class="app-footer"><span>Nexo Pessoas <span class="footer-divider">·</span> EC02 – Sistema de Gestão de Funcionários</span><span>JavaScript + Bootstrap</span></footer>
+  </main>
+
+  <div class="modal fade" id="delete-modal" tabindex="-1" aria-labelledby="delete-heading" aria-describedby="delete-text" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header"><h2 class="modal-title fs-5" id="delete-heading">Excluir funcionário?</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button></div>
+        <div class="modal-body"><p id="delete-text" class="mb-0"></p><p class="text-secondary small mt-2 mb-0">Esta ação não poderá ser desfeita.</p></div>
+        <div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button><button type="button" class="btn btn-danger" id="confirm-delete">Excluir funcionário</button></div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
+
+
+
